@@ -44,6 +44,7 @@ jobs:
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           elif [ "${{ github.base_ref }}" == "snowflake-dev" ]; then
             echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
+            echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2
@@ -106,6 +107,7 @@ jobs:
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           else
             echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
+            echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2

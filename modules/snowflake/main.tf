@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    snowflake = {
+      source = "snowflakedb/snowflake"
+    }
+  }
+}
+
 resource "snowflake_database" "tf_db" {
   name         = var.database_name
   comment      = "Database for Terraform demo"
