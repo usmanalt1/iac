@@ -92,6 +92,8 @@ jobs:
             ENV="${{ github.event.inputs.environment }}"
           elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
             ENV="prod"
+          elif [ "${{ github.ref }}" == "refs/heads/snowflake-dev" ]; then
+            ENV="snowflake-dev"
           else
             ENV="dev"
           fi
