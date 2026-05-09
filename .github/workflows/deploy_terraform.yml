@@ -48,7 +48,6 @@ jobs:
           fi
 
       - uses: google-github-actions/auth@v2
-        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
@@ -111,7 +110,6 @@ jobs:
           fi
 
       - uses: google-github-actions/auth@v2
-        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
