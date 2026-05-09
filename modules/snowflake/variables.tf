@@ -13,6 +13,11 @@ variable "warehouse_size" {
   description = "Size of the Snowflake warehouse (e.g., 'XSMALL', 'SMALL', 'MEDIUM', 'LARGE', 'X-LARGE')"
 }
 
+variable "database_name" {
+  type        = string
+  description = "Name of the Snowflake database to create"
+}
+
 variable "max_cluster_count" {
   type        = number
   description = "Maximum number of clusters for the warehouse (for multi-cluster warehouses)"

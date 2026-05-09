@@ -18,6 +18,7 @@ provider "snowflake" {
 module "snowflake" {
   source = "../../modules/snowflake"
 
+  database_name  = var.database_name
   warehouse_name = var.warehouse_name
   warehouse_type = var.warehouse_type
   warehouse_size = var.warehouse_size
@@ -26,5 +27,8 @@ module "snowflake" {
 module "snowflake_db" {
   source = "../../modules/snowflake"
 
-  database_name = var.database_name
+  database_name  = var.database_name
+  warehouse_name = var.warehouse_name
+  warehouse_type = var.warehouse_type
+  warehouse_size = var.warehouse_size
 }
