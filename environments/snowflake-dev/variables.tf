@@ -29,6 +29,12 @@ variable "authenticator" {
   default = "SNOWFLAKE_JWT"
 }
 
+variable "database_name" {
+  type        = string
+  description = "Name of the Snowflake database to create"
+  default     = "NBA_APP_DB"
+}
+
 variable "warehouse_name" {
   type        = string
   description = "Name of the Snowflake warehouse to create"
