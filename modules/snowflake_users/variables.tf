@@ -30,6 +30,12 @@ variable "disabled" {
   description = "Whether the Snowflake user is disabled"
 }
 
+variable "password" {
+  type        = string
+  sensitive   = true
+  description = "Initial password for the user. Will be required to change on first login"
+}
+
 variable "must_change_password" {
   type        = bool
   default     = true

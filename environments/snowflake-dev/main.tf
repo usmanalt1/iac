@@ -63,6 +63,7 @@ module "snowflake_users" {
   login_name        = "nba_app_user"
   display_name      = "NBA App User"
   email             = "6usmana@gmail.com"
+  password          = var.nba_app_user_password
   role_name         = module.snowflake_roles.role_name
   default_warehouse = module.snowflake_db.warehouse
 

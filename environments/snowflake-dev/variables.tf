@@ -54,3 +54,10 @@ variable "schema_name" {
   default     = "NBA"
 }
 
+variable "nba_app_user_password" {
+  type        = string
+  sensitive   = true
+  default     = "ChangeMe123!" # Replace with a secure password or set via environment variable
+  description = "Initial password for NBA_APP_USER. User will be forced to change on first login"
+}
+

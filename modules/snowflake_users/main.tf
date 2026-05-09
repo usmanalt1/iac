@@ -11,6 +11,7 @@ resource "snowflake_user" "user" {
   login_name           = var.login_name
   display_name         = var.display_name
   email                = var.email
+  password             = var.password
   comment              = var.comment
   disabled             = var.disabled
   must_change_password = var.must_change_password
