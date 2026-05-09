@@ -21,6 +21,11 @@ on:
       - 'environments/**'
       - 'modules/**'
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 env:
   TF_VERSION: "1.5.0"
 
