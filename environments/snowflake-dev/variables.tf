@@ -19,11 +19,6 @@ variable "user" {
   default="TERRAFORM_SVC"
 }
 
-variable "role" {
-  type = string
-  default="SYSADMIN"
-}
-
 variable "authenticator" {
   type    = string
   default = "SNOWFLAKE_JWT"

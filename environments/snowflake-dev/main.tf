@@ -8,10 +8,21 @@ terraform {
 }
 
 provider "snowflake" {
+  alias             = "sysadmin"
   organization_name = var.organization_name
   account_name      = var.account_name
   user              = var.user
-  role              = var.role
+  role              = "SYSADMIN"
+  authenticator     = var.authenticator
+  private_key       = var.snowflake_private_key
+}
+
+provider "snowflake" {
+  alias             = "useradmin"
+  organization_name = var.organization_name
+  account_name      = var.account_name
+  user              = var.user
+  role              = "SECURITYADMIN"
   authenticator     = var.authenticator
   private_key       = var.snowflake_private_key
 }
@@ -24,6 +35,10 @@ module "snowflake_db" {
   warehouse_type = var.warehouse_type
   warehouse_size = var.warehouse_size
   schema_name    = var.schema_name
+
+  providers = {
+    snowflake = snowflake.sysadmin
+  }
 }
 
 module "snowflake_roles" {
@@ -33,6 +48,10 @@ module "snowflake_roles" {
   database_name  = module.snowflake_db.database
   schema_name    = var.schema_name
   warehouse_name = module.snowflake_db.warehouse
+
+  providers = {
+    snowflake = snowflake.useradmin
+  }
 
   depends_on = [module.snowflake_db]
 }
@@ -46,6 +65,10 @@ module "snowflake_users" {
   email             = "6usmana@gmail.com"
   role_name         = module.snowflake_roles.role_name
   default_warehouse = module.snowflake_db.warehouse
+
+  providers = {
+    snowflake = snowflake.useradmin
+  }
 
   depends_on = [module.snowflake_roles]
 }
