@@ -21,6 +21,11 @@ on:
       - 'environments/**'
       - 'modules/**'
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 env:
   TF_VERSION: "1.5.0"
 
@@ -44,10 +49,10 @@ jobs:
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           elif [ "${{ github.base_ref }}" == "snowflake-dev" ]; then
             echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
+            echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2
-        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
@@ -61,6 +66,8 @@ jobs:
       - name: Run plan
         id: plan
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
+        env:
+          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
 
       - name: Post plan to PR
         uses: actions/github-script@v7
@@ -92,6 +99,8 @@ jobs:
             ENV="${{ github.event.inputs.environment }}"
           elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
             ENV="prod"
+          elif [ "${{ github.ref }}" == "refs/heads/snowflake-dev" ]; then
+            ENV="snowflake-dev"
           else
             ENV="dev"
           fi
@@ -104,10 +113,10 @@ jobs:
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           else
             echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
+            echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2
-        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
@@ -121,9 +130,9 @@ jobs:
       - name: Run plan
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
         env:
-          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_KEY }}
 
       - name: Run apply
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} apply
         env:
-          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_KEY }}
