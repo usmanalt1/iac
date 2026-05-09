@@ -11,8 +11,8 @@ if [ -z "$ENVIRONMENT" ] || [ -z "$COMMAND" ]; then
   exit 1
 fi
 
-if [ "$ENVIRONMENT" != "dev" ] && [ "$ENVIRONMENT" != "prod" ]; then
-  echo "Error: environment must be dev or prod"
+if [ "$ENVIRONMENT" != "dev" ] && [ "$ENVIRONMENT" != "prod" ] && [ "$ENVIRONMENT" != "snowflake-dev" ]; then
+  echo "Error: environment must be dev, prod, or snowflake-dev"
   exit 1
 fi
 

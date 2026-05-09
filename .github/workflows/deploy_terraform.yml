@@ -107,6 +107,7 @@ jobs:
           fi
 
       - uses: google-github-actions/auth@v2
+        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
@@ -119,6 +120,10 @@ jobs:
 
       - name: Run plan
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
+        env:
+          TF_VAR_snowflake_private_key: {{ secrets.SNOWFLAKE_PRIVATE_KEY }}
 
       - name: Run apply
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} apply
+        env:
+          TF_VAR_snowflake_private_key: {{ secrets.SNOWFLAKE_PRIVATE_KEY }}

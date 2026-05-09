@@ -8,10 +8,10 @@ variable "account_name" {
   default="nn41846"
 }
 
-variable "private_key_path" {
+variable "snowflake_private_key" {
   type        = string
+  sensitive   = true
   description = "Private key path for Snowflake authentication"
-  default     = "~/.ssh/snowflake_tf_snow_key.p8"
 }
 
 variable "user" {

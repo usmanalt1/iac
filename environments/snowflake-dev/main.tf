@@ -12,7 +12,7 @@ provider "snowflake" {
     user              = var.user
     role              = var.role
     authenticator     = var.authenticator
-    private_key       = file(var.private_key_path)
+    private_key       = var.snowflake_private_key
 }
 
 module "snowflake" {
