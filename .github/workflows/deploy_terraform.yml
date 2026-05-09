@@ -8,14 +8,15 @@ on:
         options:
           - dev
           - prod
+          - snowflake-dev
 
   pull_request:
-    branches: [main, dev]
+    branches: [main, dev, snowflake-dev]
     paths:
       - 'environments/**'
       - 'modules/**'
   push:
-    branches: [main, dev]
+    branches: [main, dev, snowflake-dev]
     paths:
       - 'environments/**'
       - 'modules/**'
@@ -38,12 +39,15 @@ jobs:
           if [ "${{ github.base_ref }}" == "main" ]; then
             echo "environment=prod" >> $GITHUB_OUTPUT
             echo "sa_key=GCP_PROD_SA_KEY" >> $GITHUB_OUTPUT
-          else
+          elif [ "${{ github.base_ref }}" == "dev" ]; then
             echo "environment=dev" >> $GITHUB_OUTPUT
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
+          elif [ "${{ github.base_ref }}" == "snowflake-dev" ]; then
+            echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2
+        if: steps.vars.outputs.environment != 'snowflake-dev'
         with:
           credentials_json: ${{ secrets[steps.vars.outputs.sa_key] }}
 
@@ -95,9 +99,11 @@ jobs:
           if [ "$ENV" == "prod" ]; then
             echo "environment=prod" >> $GITHUB_OUTPUT
             echo "sa_key=GCP_PROD_SA_KEY" >> $GITHUB_OUTPUT
-          else
+          elif [ "$ENV" == "dev" ]; then
             echo "environment=dev" >> $GITHUB_OUTPUT
             echo "sa_key=GCP_DEV_SA_KEY" >> $GITHUB_OUTPUT
+          else
+            echo "environment=snowflake-dev" >> $GITHUB_OUTPUT
           fi
 
       - uses: google-github-actions/auth@v2
