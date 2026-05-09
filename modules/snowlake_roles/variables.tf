@@ -1,6 +1,5 @@
 variable "role_name" {
   type        = string
-  nullable    = false
   description = "Name of the Snowflake role to create"
 }
 
@@ -12,13 +11,11 @@ variable "parent_role_name" {
 
 variable "database_name" {
   type        = string
-  nullable    = false
   description = "Name of the Snowflake database to grant access to"
 }
 
 variable "schema_name" {
   type        = string
-  nullable    = false
   description = "Name of the Snowflake schema to grant access to"
 }
 
@@ -48,6 +45,6 @@ variable "schema_privileges" {
 
 variable "table_privileges" {
   type        = list(string)
-  default     = ["SELECT"]
+  default     = ["SELECT", "INSERT", "UPDATE", "DELETE"]
   description = "List of privileges to grant on all tables in the schema"
 }
