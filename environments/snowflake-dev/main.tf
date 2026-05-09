@@ -23,6 +23,7 @@ module "snowflake_db" {
   warehouse_name = var.warehouse_name
   warehouse_type = var.warehouse_type
   warehouse_size = var.warehouse_size
+  schema_name    = var.schema_name
 }
 
 module "snowflake_roles" {
