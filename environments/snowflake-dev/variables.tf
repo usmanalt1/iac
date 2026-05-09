@@ -52,3 +52,10 @@ variable "warehouse_size" {
   description = "Size of the Snowflake warehouse (e.g., 'XSMALL', 'SMALL', 'MEDIUM', 'LARGE', 'X-LARGE')"
   default     = "XSMALL"
 }
+
+variable "schema_name" {
+  type        = string
+  description = "Name of the Snowflake schema to create"
+  default     = "NBA"
+}
+

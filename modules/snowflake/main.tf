@@ -12,6 +12,11 @@ resource "snowflake_database" "tf_db" {
   is_transient = false
 }
 
+resource "snowflake_schema" "tf_schema" {
+  name     = var.schema_name
+  database = var.database_name
+}
+
 resource "snowflake_warehouse" "tf_warehouse" {
   name                      = var.warehouse_name
   warehouse_type            = var.warehouse_type
