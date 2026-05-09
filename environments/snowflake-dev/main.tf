@@ -21,5 +21,10 @@ module "snowflake" {
   warehouse_name = var.warehouse_name
   warehouse_type = var.warehouse_type
   warehouse_size = var.warehouse_size
-  database_name  = var.database_name
+}
+
+module "snowflake_db" {
+  source = "../../modules/snowflake"
+
+  database_name = var.database_name
 }
