@@ -2,6 +2,7 @@ terraform {
   required_providers {
     snowflake = {
       source  = "snowflakedb/snowflake"
+      version = "~> 2.0"
     }
   }
 }
@@ -32,6 +33,8 @@ module "snowflake_roles" {
   database_name  = module.snowflake_db.database
   schema_name    = var.schema_name
   warehouse_name = module.snowflake_db.warehouse
+
+  depends_on = [module.snowflake_db]
 }
 
 module "snowflake_users" {
@@ -43,4 +46,6 @@ module "snowflake_users" {
   email             = "6usmana@gmail.com"
   role_name         = module.snowflake_roles.role_name
   default_warehouse = module.snowflake_db.warehouse
+
+  depends_on = [module.snowflake_roles]
 }

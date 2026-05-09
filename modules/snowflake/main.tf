@@ -14,7 +14,7 @@ resource "snowflake_database" "tf_db" {
 
 resource "snowflake_schema" "tf_schema" {
   name     = var.schema_name
-  database = var.database_name
+  database = snowflake_database.tf_db.name
 }
 
 resource "snowflake_warehouse" "tf_warehouse" {
