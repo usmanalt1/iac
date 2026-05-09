@@ -121,9 +121,9 @@ jobs:
       - name: Run plan
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
         env:
-          TF_VAR_snowflake_private_key: {{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
 
       - name: Run apply
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} apply
         env:
-          TF_VAR_snowflake_private_key: {{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
