@@ -39,12 +39,12 @@ variable "database_privileges" {
 
 variable "schema_privileges" {
   type        = list(string)
-  default     = ["USAGE"]
+  default     = ["USAGE", "CREATE TABLE", "CREATE VIEW"]
   description = "List of privileges to grant on the schema"
 }
 
 variable "table_privileges" {
   type        = list(string)
-  default     = ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP"]
+  default     = ["SELECT", "INSERT", "UPDATE", "DELETE"]
   description = "List of privileges to grant on all tables in the schema"
 }
