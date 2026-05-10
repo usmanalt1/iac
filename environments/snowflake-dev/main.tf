@@ -48,6 +48,7 @@ module "snowflake_roles" {
   database_name  = module.snowflake_db.database
   schema_name    = var.schema_name
   warehouse_name = module.snowflake_db.warehouse
+  parent_role_name = "SYSADMIN"
 
   providers = {
     snowflake = snowflake.useradmin
