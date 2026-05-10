@@ -45,6 +45,6 @@ variable "schema_privileges" {
 
 variable "table_privileges" {
   type        = list(string)
-  default     = ["SELECT", "INSERT", "UPDATE", "DELETE"]
+  default     = ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP"]
   description = "List of privileges to grant on all tables in the schema"
 }
