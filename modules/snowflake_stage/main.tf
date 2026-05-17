@@ -34,6 +34,8 @@ resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" 
       in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
     }
   }
+
+  depends_on = [snowflake_file_format.file_format]
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage_future" {
@@ -58,6 +60,8 @@ resource "snowflake_grant_privileges_to_account_role" "grant_stage_usage" {
       in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
     }
   }
+
+  depends_on = [snowflake_stage_external_gcs.stage]
 }
 
 
