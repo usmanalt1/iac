@@ -25,11 +25,23 @@ resource "snowflake_stage_external_gcs" "stage" {
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" {
-  account_role_name  = var.account_role_name
-  privileges = ["USAGE"]
+  account_role_name = var.account_role_name
+  privileges        = ["USAGE"]
 
   on_schema_object {
     all {
+      object_type_plural = "FILE FORMATS"
+      in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
+    }
+  }
+}
+
+resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage_future" {
+  account_role_name = var.account_role_name
+  privileges        = ["USAGE"]
+
+  on_schema_object {
+    future {
       object_type_plural = "FILE FORMATS"
       in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
     }
