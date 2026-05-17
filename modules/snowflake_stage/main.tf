@@ -37,8 +37,8 @@ resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" 
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_stage_usage" {
-  account_role_name         = var.account_role_name 
-  privileges        = ["USAGE"]
+  account_role_name = var.account_role_name
+  privileges        = ["USAGE", "READ"]
 
   on_schema_object {
     all {
