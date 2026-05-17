@@ -111,12 +111,13 @@ module "snowflake_storage_integration" {
   integration_name          = "NBA_GCS_INTEGRATION"
   enabled                   = true
   storage_allowed_locations = ["gcs://nba_season_data_dev/"]
+  account_role_name         = module.snowflake_roles.role_name
 
   providers = {
     snowflake = snowflake.accountadmin
   }
 
-  depends_on = [module.snowflake_db]
+  depends_on = [module.snowflake_db, module.snowflake_roles]
 }
 
 module "snowflake_stage" {

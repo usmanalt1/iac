@@ -13,3 +13,8 @@ variable "storage_allowed_locations" {
   type        = list(string)
   description = "List of allowed storage locations (e.g., ['gcs://my-bucket/'])"
 }
+
+variable "account_role_name" {
+  type        = string
+  description = "Name of the account role to grant USAGE on the storage integration"
+}
