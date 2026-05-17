@@ -110,7 +110,7 @@ module "snowflake_storage_integration" {
 
   integration_name          = "NBA_GCS_INTEGRATION"
   enabled                   = true
-  storage_allowed_locations = ["gcs://nba_season_data_dev/"]
+  storage_allowed_locations = ["gcs://nba-ua-dev-bucket/"]
   account_role_name         = module.snowflake_roles.role_name
 
   providers = {
@@ -127,7 +127,7 @@ module "snowflake_stage" {
   file_format_type         = "PARQUET"
   database_name            = var.database_name
   schema_name              = var.schema_name
-  stage_url                = "gcs://nba_season_data_dev/"
+  stage_url                = "gcs://nba-ua-dev-bucket/"
   account_role_name        = module.snowflake_roles.role_name
   storage_integration_name = module.snowflake_storage_integration.storage_integration_name
 
