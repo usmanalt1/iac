@@ -7,6 +7,7 @@ terraform {
   }
 }
 
+
 provider "snowflake" {
   alias             = "sysadmin"
   organization_name = var.organization_name
@@ -42,6 +43,17 @@ provider "snowflake" {
     "snowflake_storage_integration_gcs_resource",
     "snowflake_stage_external_gcs_resource",
   ]
+}
+
+module "snowflake_bootstrap" {
+  source = "../../modules/snowflake_bootstrap"
+
+  user_name      = var.user
+  rsa_public_key = var.terraform_svc_public_key
+
+  providers = {
+    snowflake = snowflake.accountadmin
+  }
 }
 
 module "snowflake_db" {

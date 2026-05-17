@@ -14,6 +14,12 @@ variable "snowflake_private_key" {
   description = "Private key path for Snowflake authentication"
 }
 
+variable "terraform_svc_public_key" {
+  type        = string
+  sensitive   = true
+  description = "RSA public key (PEM, without header/footer) for the TERRAFORM_SVC service account"
+}
+
 variable "user" {
   type = string
   default="TERRAFORM_SVC"

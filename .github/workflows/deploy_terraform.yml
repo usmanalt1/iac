@@ -68,6 +68,7 @@ jobs:
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
         env:
           TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          TF_VAR_terraform_svc_public_key: ${{ secrets.TERRAFORM_SVC_PUBLIC_KEY }}
 
       - name: Post plan to PR
         uses: actions/github-script@v7
@@ -131,8 +132,10 @@ jobs:
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} plan
         env:
           TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_KEY }}
+          TF_VAR_terraform_svc_public_key: ${{ secrets.TERRAFORM_SVC_PUBLIC_KEY }}
 
       - name: Run apply
         run: ./scripts/deploy.sh ${{ steps.vars.outputs.environment }} apply
         env:
           TF_VAR_snowflake_private_key: ${{ secrets.SNOWFLAKE_KEY }}
+          TF_VAR_terraform_svc_public_key: ${{ secrets.TERRAFORM_SVC_PUBLIC_KEY }}
