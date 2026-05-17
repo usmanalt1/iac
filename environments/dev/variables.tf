@@ -19,7 +19,7 @@ variable "bucket_name" {
   description = "Name of the GCS bucket to create"
 }
 
-# variable snowflake_gcs_service_account {
-#   type        = string
-#   default     = ""
-# }
+variable "snowflake_gcs_service_account" {
+  type        = string
+  default     = "iyyczdtdcn@awseuwest2-1-e88b.iam.gserviceaccount.com"
+}
