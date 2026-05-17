@@ -12,3 +12,14 @@ variable "region" {
   type    = string
   default = "europe-west2"
 }
+
+variable "bucket_name" {
+  type        = string
+  default     = "nba-ua-dev-bucket"
+  description = "Name of the GCS bucket to create"
+}
+
+variable snowflake_gcs_service_account {
+  type        = string
+  default     = ""
+}

@@ -1,0 +1,50 @@
+terraform {
+  required_providers {
+    snowflake = {
+      source  = "snowflakedb/snowflake"
+    }
+  }
+}
+
+resource "snowflake_file_format" "file_format" {
+  name        = var.file_format_name
+  database    = var.database_name
+  schema      = var.schema_name
+  format_type = var.file_format_type
+}
+
+resource "snowflake_stage" "stage" {
+  name        = "${var.file_format_name}_STAGE"
+  database    = var.database_name
+  schema      = var.schema_name
+  url         = var.stage_url
+  storage_integration = var.storage_integration_name
+  file_format = "FORMAT_NAME = '${var.database_name}.${var.schema_name}.${snowflake_file_format.file_format.name}'"
+}
+
+resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" {
+  role_name  = var.role_name
+  privileges = ["USAGE"]
+
+  on_schema_object {
+    all {
+      object_type_plural = "FILE FORMATS"
+      in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
+    }
+  }
+}
+
+resource "snowflake_grant_privileges_to_account_role" "grant_stage_usage" {
+  role_name         = var.role_name 
+  privileges        = ["USAGE"]
+
+  on_schema_object {
+    all {
+      object_type_plural = "STAGES"
+      in_schema          = "\"${var.database_name}\".\"${var.schema_name}\""
+    }
+  }
+}
+
+
+

@@ -74,3 +74,38 @@ module "snowflake_users" {
 
   depends_on = [module.snowflake_roles]
 }
+
+module "snowflake_storage_integration" {
+  source = "../../modules/snowflake_storage_integration"
+
+  integration_name = "NBA_GCS_INTEGRATION"
+  storage_provider = "GCS"
+  enabled          = true
+  storage_allowed_locations = ["gcs://nba_season_data_dev/"]
+
+  providers = {
+    snowflake = snowflake.sysadmin
+  }
+
+  depends_on = [module.snowflake_db]
+}
+
+module "snowflake_stage" {
+  source = "../../modules/snowflake_stage"
+
+  file_format_name         = "NBA_PARQUET"
+  file_format_type         = "PARQUET"
+  database_name            = var.database_name
+  schema_name              = var.schema_name
+  stage_url                = "gcs://nba_season_data_dev/"
+  role_name                = module.snowflake_roles.role_name
+  storage_integration_name = module.snowflake_storage_integration.storage_integration_name
+
+  providers = {
+    snowflake = snowflake.sysadmin
+  }
+
+  depends_on = [module.snowflake_db, module.snowflake_roles, module.snowflake_storage_integration]
+}
+
+
