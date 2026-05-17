@@ -26,7 +26,7 @@ module "iam" {
   project_id = var.project_id
   env        = var.env
   bucket_name = var.bucket_name
-  snowflake_gcs_service_account = var.snowflake_gcs_service_account
+  # snowflake_gcs_service_account = var.snowflake_gcs_service_account
 }
 
 module "gcs_buckets" {
