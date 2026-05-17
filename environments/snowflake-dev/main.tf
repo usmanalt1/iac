@@ -16,7 +16,6 @@ provider "snowflake" {
   authenticator     = var.authenticator
   private_key       = var.snowflake_private_key
   preview_features_enabled = [
-    "snowflake_storage_integration_gcs_resource",
     "snowflake_stage_external_gcs_resource",
   ]
 }
@@ -29,6 +28,20 @@ provider "snowflake" {
   role              = "SECURITYADMIN"
   authenticator     = var.authenticator
   private_key       = var.snowflake_private_key
+}
+
+provider "snowflake" {
+  alias             = "accountadmin"
+  organization_name = var.organization_name
+  account_name      = var.account_name
+  user              = var.user
+  role              = "ACCOUNTADMIN"
+  authenticator     = var.authenticator
+  private_key       = var.snowflake_private_key
+  preview_features_enabled = [
+    "snowflake_storage_integration_gcs_resource",
+    "snowflake_stage_external_gcs_resource",
+  ]
 }
 
 module "snowflake_db" {
@@ -87,7 +100,7 @@ module "snowflake_storage_integration" {
   storage_allowed_locations = ["gcs://nba_season_data_dev/"]
 
   providers = {
-    snowflake = snowflake.sysadmin
+    snowflake = snowflake.accountadmin
   }
 
   depends_on = [module.snowflake_db]
