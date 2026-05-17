@@ -8,6 +8,13 @@ terraform {
 }
 
 provider "snowflake" {
+  preview_features_enabled = [
+    "snowflake_storage_integration_gcs_resource",
+    "snowflake_stage_external_gcs_resource"
+  ]
+} # may have breaking changes when Snowflake releases these features out of preview, so pinning to a specific version is recommended
+
+provider "snowflake" {
   alias             = "sysadmin"
   organization_name = var.organization_name
   account_name      = var.account_name
