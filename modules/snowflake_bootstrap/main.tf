@@ -15,5 +15,5 @@ resource "snowflake_service_user" "terraform_svc" {
 }
 resource "snowflake_grant_account_role" "accountadmin" {
   role_name = "ACCOUNTADMIN"
-  user_name = snowflake_user.terraform_svc.name
+  user_name = snowflake_service_user.terraform_svc.name
 }
