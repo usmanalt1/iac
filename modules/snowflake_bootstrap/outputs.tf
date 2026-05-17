@@ -1,3 +1,3 @@
 output "user_name" {
-  value = snowflake_user.terraform_svc.name
+  value = snowflake_service_user.terraform_svc.name
 }
