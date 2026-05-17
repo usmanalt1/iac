@@ -19,7 +19,9 @@ resource "snowflake_stage_external_gcs" "stage" {
   schema      = var.schema_name
   url         = var.stage_url
   storage_integration = var.storage_integration_name
-  file_format = "FORMAT_NAME = '${var.database_name}.${var.schema_name}.${snowflake_file_format.file_format.name}'"
+  file_format {
+    format_name = "${var.database_name}.${var.schema_name}.${snowflake_file_format.file_format.name}"
+  }
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" {
