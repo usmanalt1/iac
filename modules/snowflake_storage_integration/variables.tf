@@ -3,11 +3,6 @@ variable "integration_name" {
   description = "Name of the Snowflake storage integration"
 }
 
-variable "storage_provider" {
-  type        = string
-  description = "Cloud storage provider (e.g., 'GCS', 'S3', 'AZURE')"
-}
-
 variable "enabled" {
   type        = bool
   default     = true

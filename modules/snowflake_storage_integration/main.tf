@@ -6,10 +6,8 @@ terraform {
   }
 }
 
-resource "snowflake_storage_integration" "gcs" {
+resource "snowflake_storage_integration_gcs" "gcs" {
   name                      = var.integration_name
-  type                      = "EXTERNAL_STAGE"
-  storage_provider          = var.storage_provider
   enabled                   = var.enabled
   storage_allowed_locations = var.storage_allowed_locations
 }

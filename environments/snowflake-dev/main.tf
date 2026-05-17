@@ -78,9 +78,8 @@ module "snowflake_users" {
 module "snowflake_storage_integration" {
   source = "../../modules/snowflake_storage_integration"
 
-  integration_name = "NBA_GCS_INTEGRATION"
-  storage_provider = "GCS"
-  enabled          = true
+  integration_name          = "NBA_GCS_INTEGRATION"
+  enabled                   = true
   storage_allowed_locations = ["gcs://nba_season_data_dev/"]
 
   providers = {
