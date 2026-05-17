@@ -68,6 +68,9 @@ module "snowflake_db" {
   providers = {
     snowflake = snowflake.sysadmin
   }
+  preview_features_enabled = [
+    "snowflake_file_format_resource"
+  ]
 }
 
 module "snowflake_roles" {
