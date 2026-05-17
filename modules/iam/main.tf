@@ -16,8 +16,8 @@ resource "google_project_iam_member" "dbt_bigquery_data_editor" {
   member  = "serviceAccount:${google_service_account.dbt.email}"
 }
 
-resource "google_storage_bucket_iam_member" "dbt_storage_object_viewer" {
-  bucket = var.bucket_name
-  role   = "roles/storage.objectViewer"
-  member = "serviceAccount:${google_service_account.dbt.email}"
-}
+# resource "google_storage_bucket_iam_member" "snowflake_storage_object_viewer" {
+#   bucket = var.bucket_name
+#   role   = "roles/storage.objectViewer"
+#   member = "serviceAccount:${var.snowflake_gcs_service_account}"
+# }
