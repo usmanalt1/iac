@@ -18,6 +18,7 @@ provider "snowflake" {
   private_key       = var.snowflake_private_key
   preview_features_enabled = [
     "snowflake_stage_external_gcs_resource",
+    "snowflake_file_format_resource"
   ]
 }
 
@@ -68,9 +69,6 @@ module "snowflake_db" {
   providers = {
     snowflake = snowflake.sysadmin
   }
-  preview_features_enabled = [
-    "snowflake_file_format_resource"
-  ]
 }
 
 module "snowflake_roles" {
