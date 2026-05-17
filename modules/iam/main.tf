@@ -20,4 +20,8 @@ resource "google_storage_bucket_iam_member" "snowflake_storage_object_viewer" {
   bucket = var.bucket_name
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:${var.snowflake_gcs_service_account}"
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> dev
