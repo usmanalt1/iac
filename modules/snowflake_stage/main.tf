@@ -13,7 +13,7 @@ resource "snowflake_file_format" "file_format" {
   format_type = var.file_format_type
 }
 
-resource "snowflake_stage" "stage" {
+resource "snowflake_stage_external_gcs" "stage" {
   name        = "${var.file_format_name}_STAGE"
   database    = var.database_name
   schema      = var.schema_name
@@ -23,7 +23,7 @@ resource "snowflake_stage" "stage" {
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" {
-  role_name  = var.role_name
+  account_role_name  = var.account_role_name
   privileges = ["USAGE"]
 
   on_schema_object {
@@ -35,7 +35,7 @@ resource "snowflake_grant_privileges_to_account_role" "grant_file_format_usage" 
 }
 
 resource "snowflake_grant_privileges_to_account_role" "grant_stage_usage" {
-  role_name         = var.role_name 
+  account_role_name         = var.account_role_name 
   privileges        = ["USAGE"]
 
   on_schema_object {

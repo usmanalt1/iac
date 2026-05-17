@@ -1,3 +1,3 @@
-output "storage_integration_name" {
-  value = snowflake_storage_integration.gcs.name
+output "file_format_name" {
+  value = snowflake_file_format.file_format.name
 }

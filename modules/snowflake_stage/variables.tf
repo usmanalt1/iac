@@ -25,7 +25,7 @@ variable "stage_url" {
   description = "URL for the Snowflake stage (e.g., 's3://my-bucket/path/' or 'gcs://my-bucket/path/')"
 }
 
-variable "role_name" {
+variable "account_role_name" {
   type        = string
   description = "Name of the Snowflake role to grant file format and stage usage to"
 }

@@ -97,7 +97,7 @@ module "snowflake_stage" {
   database_name            = var.database_name
   schema_name              = var.schema_name
   stage_url                = "gcs://nba_season_data_dev/"
-  role_name                = module.snowflake_roles.role_name
+  account_role_name        = module.snowflake_roles.role_name
   storage_integration_name = module.snowflake_storage_integration.storage_integration_name
 
   providers = {
