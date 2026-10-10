@@ -26,3 +26,12 @@ module "iam" {
   project_id = var.project_id
   env        = var.env
 }
+
+module "gcs_buckets" {
+  source = "../../modules/gcs_buckets"
+
+  project_id  = var.project_id
+  env         = var.env
+  bucket_name = var.bucket_name
+  bucket_region = var.region
+}
