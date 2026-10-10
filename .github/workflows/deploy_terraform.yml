@@ -11,12 +11,12 @@ on:
           - snowflake-dev
 
   pull_request:
-    branches: [main, dev, snowflake-dev]
+    branches: [prod, dev, snowflake-dev]
     paths:
       - 'environments/**'
       - 'modules/**'
   push:
-    branches: [main, dev, snowflake-dev]
+    branches: [prod, dev, snowflake-dev]
     paths:
       - 'environments/**'
       - 'modules/**'
@@ -41,7 +41,7 @@ jobs:
       - name: Set environment
         id: vars
         run: |
-          if [ "${{ github.base_ref }}" == "main" ]; then
+          if [ "${{ github.base_ref }}" == "prod" ]; then
             echo "environment=prod" >> $GITHUB_OUTPUT
             echo "sa_key=GCP_PROD_SA_KEY" >> $GITHUB_OUTPUT
           elif [ "${{ github.base_ref }}" == "dev" ]; then
@@ -98,7 +98,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
             ENV="${{ github.event.inputs.environment }}"
-          elif [ "${{ github.ref }}" == "refs/heads/main" ]; then
+          elif [ "${{ github.ref }}" == "refs/heads/prod" ]; then
             ENV="prod"
           elif [ "${{ github.ref }}" == "refs/heads/snowflake-dev" ]; then
             ENV="snowflake-dev"
