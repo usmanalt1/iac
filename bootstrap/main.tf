@@ -37,6 +37,29 @@ locals {
       api         = pair[1]
     }
   }
+
+  deployer_service_accounts = {
+    dev  = "nba-dev-sa@nba-ua-dev.iam.gserviceaccount.com"
+    prod = "nba-prod-sa@nba-ua-prod.iam.gserviceaccount.com"
+  }
+
+  deployer_roles = [
+    "roles/bigquery.admin",
+    "roles/iam.admin",
+    "roles/iam.serviceAccountUser",
+    "roles/resourcemanager.projectIamAdmin",
+    "roles/run.admin",
+    "roles/secretmanager.admin",
+    "roles/storage.admin",
+  ]
+
+  deployer_bindings = {
+    for pair in setproduct(local.environments, local.deployer_roles) :
+    "${pair[0]}/${pair[1]}" => {
+      environment = pair[0]
+      role        = pair[1]
+    }
+  }
 }
 
 resource "google_project" "projects" {
@@ -74,4 +97,12 @@ resource "google_storage_bucket" "tf_state" {
   }
 
   depends_on = [google_project_service.apis]
+}
+
+resource "google_project_iam_member" "deployer" {
+  for_each = local.deployer_bindings
+
+  project = google_project.projects[each.value.environment].project_id
+  role    = each.value.role
+  member  = "serviceAccount:${local.deployer_service_accounts[each.value.environment]}"
 }
