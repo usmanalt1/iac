@@ -82,7 +82,7 @@ module "nightly_pipeline_trigger" {
   project_id    = var.project_id
   region        = var.region
   name          = "nightly-pipeline-trigger"
-  schedule      = "0 9 * * *"
+  schedule      = "30 6 * * *"
   github_repo   = "usmanalt1/worm"
   workflow_file = "nightly.yml"
 }
