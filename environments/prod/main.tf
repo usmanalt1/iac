@@ -45,3 +45,33 @@ module "app_service_account" {
   env         = var.env
   bucket_name = module.gcs_buckets.bucket_name
 }
+
+module "nba_api" {
+  source = "../../modules/cloud_run_service"
+
+  project_id            = var.project_id
+  region                = var.region
+  name                  = "nba-api"
+  image                 = "europe-west2-docker.pkg.dev/nba-ua-prod/cloud-run-source-deploy/nba-api"
+  service_account_email = "89602149983-compute@developer.gserviceaccount.com"
+
+  env_vars = {
+    ALLOWED_HOSTS      = "nba-api-89602149983.europe-west2.run.app"
+    CORS_EXTRA_ORIGINS = "https://worm.usmanalt.workers.dev"
+    LLM_DB_USER        = "llm_readonly"
+  }
+
+  secret_env_vars = [
+    "DATABASE_URL",
+    "REDIS_URL",
+    "DJANGO_SECRET_KEY",
+    "JWT_SIGNING_KEY",
+    "ANTHROPIC_API_KEY",
+    "LLM_DB_PASSWORD",
+  ]
+}
+
+import {
+  to = module.nba_api.google_cloud_run_v2_service.service
+  id = "projects/nba-ua-prod/locations/europe-west2/services/nba-api"
+}
