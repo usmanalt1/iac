@@ -28,6 +28,7 @@ locals {
     "serviceusage.googleapis.com",
     "secretmanager.googleapis.com",
     "run.googleapis.com",
+    "cloudscheduler.googleapis.com",
   ]
 
   project_apis = {
@@ -44,7 +45,9 @@ locals {
   }
 
   deployer_roles = [
+    "roles/artifactregistry.reader",
     "roles/bigquery.admin",
+    "roles/cloudscheduler.admin",
     "roles/iam.admin",
     "roles/iam.serviceAccountUser",
     "roles/resourcemanager.projectIamAdmin",
