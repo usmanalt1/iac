@@ -1,9 +1,3 @@
-resource "google_project_service" "secretmanager" {
-  project            = var.project_id
-  service            = "secretmanager.googleapis.com"
-  disable_on_destroy = false
-}
-
 # Terraform creates the secrets only. Add values outside Terraform so they never land in state:
 #   printf '%s' "<value>" | gcloud secrets versions add <secret-id> --data-file=- --project=<project>
 resource "google_secret_manager_secret" "env" {
@@ -15,8 +9,6 @@ resource "google_secret_manager_secret" "env" {
   replication {
     auto {}
   }
-
-  depends_on = [google_project_service.secretmanager]
 }
 
 resource "google_secret_manager_secret_iam_member" "env_accessor" {
