@@ -9,7 +9,7 @@ variable "env" {
 
 variable "service_account_name" {
   type    = string
-  default = "nba-app-prod"
+  default = "nba-app"
 }
 
 variable "bucket_name" {

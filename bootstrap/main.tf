@@ -25,6 +25,9 @@ locals {
     "iam.googleapis.com",
     "storage.googleapis.com",
     "cloudresourcemanager.googleapis.com",
+    "serviceusage.googleapis.com",
+    "secretmanager.googleapis.com",
+    "run.googleapis.com",
   ]
 
   project_apis = {
