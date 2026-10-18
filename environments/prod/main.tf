@@ -68,6 +68,7 @@ module "nba_api" {
     "JWT_SIGNING_KEY",
     "ANTHROPIC_API_KEY",
     "LLM_DB_PASSWORD",
+    "BIGBALLS_API_KEY"
   ]
 }
 
