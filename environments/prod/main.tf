@@ -52,9 +52,19 @@ module "injury_report_gcs_bucket" {
 module "app_service_account" {
   source = "../../modules/app_service_account"
 
-  project_id  = var.project_id
-  env         = var.env
-  bucket_name = module.gcs_buckets.bucket_name
+  project_id = var.project_id
+  env        = var.env
+  bucket_names = [
+    module.gcs_buckets.bucket_name,
+    module.injury_report_gcs_bucket.bucket_name,
+  ]
+}
+
+# The IAM binding now uses for_each; move the existing grant to its new
+# address so Terraform doesn't destroy and recreate it.
+moved {
+  from = module.app_service_account.google_storage_bucket_iam_member.app_object_admin
+  to   = module.app_service_account.google_storage_bucket_iam_member.app_object_admin["nba-ua-prod-bucket"]
 }
 
 module "nba_api" {

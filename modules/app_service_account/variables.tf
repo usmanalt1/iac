@@ -12,7 +12,7 @@ variable "service_account_name" {
   default = "nba-app"
 }
 
-variable "bucket_name" {
-  type        = string
-  description = "Name of the GCS bucket to grant access to"
+variable "bucket_names" {
+  type        = list(string)
+  description = "Names of the GCS buckets to grant object admin access to"
 }

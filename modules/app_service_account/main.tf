@@ -5,7 +5,9 @@ resource "google_service_account" "app" {
 }
 
 resource "google_storage_bucket_iam_member" "app_object_admin" {
-  bucket = var.bucket_name
+  for_each = toset(var.bucket_names)
+
+  bucket = each.value
   role   = "roles/storage.objectAdmin"
   member = "serviceAccount:${google_service_account.app.email}"
 }
