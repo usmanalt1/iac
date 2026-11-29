@@ -38,6 +38,17 @@ module "gcs_buckets" {
   delete_after_days = null
 }
 
+module "injury_report_gcs_bucket" {
+  source = "../../modules/gcs_buckets"
+
+  project_id    = var.project_id
+  bucket_name   = var.injury_report_bucket_name
+  bucket_region = var.region
+
+  force_destroy     = false
+  delete_after_days = null
+}
+
 module "app_service_account" {
   source = "../../modules/app_service_account"
 
