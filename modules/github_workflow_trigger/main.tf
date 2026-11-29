@@ -1,5 +1,3 @@
-# Terraform creates the secret only. Add the GitHub PAT outside Terraform:
-#   read -rs PAT; printf '%s' "$PAT" | gcloud secrets versions add <secret-id> --data-file=- --project=<project>
 resource "google_secret_manager_secret" "github_pat" {
   project   = var.project_id
   secret_id = "${var.name}-github-pat"
@@ -9,8 +7,6 @@ resource "google_secret_manager_secret" "github_pat" {
   }
 }
 
-# Cloud Scheduler can't read Secret Manager at runtime, so the PAT is resolved here
-# and stored in the job's headers (and therefore in Terraform state).
 data "google_secret_manager_secret_version" "github_pat" {
   project = var.project_id
   secret  = google_secret_manager_secret.github_pat.secret_id

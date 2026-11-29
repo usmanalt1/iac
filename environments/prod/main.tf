@@ -31,7 +31,18 @@ module "gcs_buckets" {
   source = "../../modules/gcs_buckets"
 
   project_id    = var.project_id
-  bucket_name   = var.bucket_name
+  bucket_name   = local.bucket_name
+  bucket_region = var.region
+
+  force_destroy     = false
+  delete_after_days = null
+}
+
+module "injury_report_gcs_bucket" {
+  source = "../../modules/gcs_buckets"
+
+  project_id    = var.project_id
+  bucket_name   = local.injury_report_bucket_name
   bucket_region = var.region
 
   force_destroy     = false
