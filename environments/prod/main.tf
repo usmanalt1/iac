@@ -97,4 +97,17 @@ module "nightly_pipeline_trigger" {
   schedule      = "30 6 * * *"
   github_repo   = "usmanalt1/worm"
   workflow_file = "nightly.yml"
+  time_zone     = "Europe/London"
+}
+
+module "injury_report_pipeline_trigger" {
+  source = "../../modules/github_workflow_trigger"
+
+  project_id    = var.project_id
+  region        = var.region
+  name          = "injury-report-pipeline-trigger"
+  schedule      = "15 10-21 * * *"
+  github_repo   = "usmanalt1/worm"
+  workflow_file = "pregame.yml"
+  time_zone     = "America/New_York"
 }
