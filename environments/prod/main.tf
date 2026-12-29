@@ -111,3 +111,30 @@ module "injury_report_pipeline_trigger" {
   workflow_file = "pregame.yml"
   time_zone     = "America/New_York"
 }
+
+module "live_scores_poller" {
+  source = "../../modules/scheduled_cloud_run_job"
+
+  project_id            = var.project_id
+  region                = var.region
+  name                  = "live-scores-poller"
+  image                 = "europe-west2-docker.pkg.dev/nba-ua-prod/cloud-run-source-deploy/nba-api"
+  command               = ["python", "backend/src/manage.py", "poll_live_scores"]
+  service_account_email = "89602149983-compute@developer.gserviceaccount.com"
+
+  # Exits within seconds unless a game is live or close; a Redis lock stops two polling at once.
+  schedule = "0 * * * *"
+  # Just over the poller's own 14 hour limit, so it stops itself first.
+  timeout_seconds = 51000
+
+  env_vars = {
+    NBA_API_REQUIRE_PROXY = "1"
+  }
+
+  secret_env_vars = ["NBA_API_PROXY"]
+
+  shared_secret_ids = {
+    for name in ["REDIS_URL", "DJANGO_SECRET_KEY", "JWT_SIGNING_KEY"] :
+    name => module.nba_api.secret_ids[name]
+  }
+}
