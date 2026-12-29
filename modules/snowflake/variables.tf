@@ -53,3 +53,8 @@ variable "initially_suspended" {
   description = "Whether the warehouse should be initially suspended after creation"
   default     = true
 }
+
+variable schema_name {
+  type        = string
+  description = "Name of the Snowflake schema to create"
+}
